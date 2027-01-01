@@ -1,0 +1,25 @@
+{
+  "name": "pearl",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.js --outDir node_modules/.pearl-server && node scripts/prerender.mjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource/cormorant-garamond": "^6.0.3",
+    "@internationalized/date": "^3.12.4",
+    "reka-ui": "^2.13.2",
+    "vue": "^3.5.49",
+    "vue-router": "^5.7.7"
+  }
+}

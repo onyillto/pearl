@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B0A08" />
+    <meta name="description" content="Discover quality apartments, comfortable shortlets and property opportunities with Pearl Apartments & Suites." />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <script>
+      // Applies a saved light mode choice before the page is drawn, so it does not flash dark.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch {}
+    </script>
+    <title>Pearl Apartments & Suites</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

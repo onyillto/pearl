@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+@theme inline {
+  /* Black and gold, taken from the logo. These are the same in both modes. */
+  --color-ink: #0b0a08;
+  --color-gold: #e0b93b;
+  --color-gold-light: #f4cf5b;
+
+  /* These change with the mode. Their values are below. */
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-heading: var(--heading);
+  --color-line: var(--line);
+  --color-panel-edge: var(--panel-edge);
+  --color-error: var(--error);
+  --color-whatsapp: #128c7e;
+
+  --radius-sm: 0.75rem;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    @apply theme-dark;
+  }
+  :root[data-theme='light'] {
+    --page: #ffffff;
+    --panel: #f5f5f5;
+    --fg: #0b0a08;
+    --muted: #545454;
+    --accent: #876100;
+    --heading: #0b0a08;
+    --line: #dedede;
+    --panel-edge: #d2d2d2;
+    --error: #b42318;
+    color-scheme: light;
+    color: var(--fg);
+  }
+  body {
+    @apply bg-page font-sans text-fg antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-balance lining-nums;
+  }
+  h1,
+  h2 {
+    @apply text-heading;
+  }
+  /* Replaces the pale background browsers give to autofilled fields. */
+  input:-webkit-autofill {
+    -webkit-text-fill-color: var(--fg);
+    box-shadow: inset 0 0 0 100px var(--page);
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* Dark values. Also used on anything that stays dark in light mode, such as text over photos. */
+@utility theme-dark {
+  --page: #0b0a08;
+  --panel: #161616;
+  --fg: #ffffff;
+  --muted: #b9b9b9;
+  --accent: #f4cf5b;
+  --heading: #f4cf5b;
+  --line: #2f2f2f;
+  --panel-edge: #3d3d3d;
+  --error: #fca5a5;
+  color-scheme: dark;
+  color: var(--fg);
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-7xl px-5 md:px-8;
+}
+
+@utility text-link {
+  @apply inline-flex min-h-11 items-center font-medium underline decoration-gold decoration-2 underline-offset-4 hover:decoration-fg;
+}
+
+@utility panel-curve {
+  background: radial-gradient(
+    circle at top right,
+    transparent calc(1.5rem - 1.5px),
+    var(--panel-edge) calc(1.5rem - 1px),
+    var(--panel-edge) calc(1.5rem - 0.5px),
+    var(--panel) 1.5rem
+  );
+}
+
+@utility field {
+  @apply min-h-13 w-full rounded-2xl border border-muted/60 bg-page px-4 py-3 text-base text-fg;
+}
+
+/* Panel for dropdowns and calendars. */
+@utility popup {
+  @apply z-50 rounded-2xl border border-panel-edge bg-panel text-fg shadow-2xl shadow-black/60 light:bg-page light:shadow-black/20 transition-opacity duration-150 outline-none starting:opacity-0;
+}
+
+/* Added by the v-reveal directive to items below the first screen. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+  .reveal.is-seen {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.8s ease-out,
+      translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
